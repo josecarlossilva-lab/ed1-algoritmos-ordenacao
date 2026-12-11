@@ -1,0 +1,7 @@
+Digite os numeros separados por espaco (Enter = exemplo 5 1 4 2 8):
+Vetor original: [5, 1, 4, 2, 8]
+Passagem 1: [1, 4, 2, 5, 8]
+Passagem 2: [1, 2, 4, 5, 8]
+Passagem 3: [1, 2, 4, 5, 8]
+Nenhuma troca nesta passagem: vetor ja ordenado. Encerrando.
+Vetor ordenado: [1, 2, 4, 5, 8]

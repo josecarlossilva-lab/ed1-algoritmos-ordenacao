@@ -1,0 +1,49 @@
+DOCUMENTAÇÃO — exercicio3/Aluno.java (25 linhas)
+
+Objetivo: representar um aluno com nome e nota. É a classe de dados usada
+pelo Insertion Sort do exercício 3.
+
+Linha 1: importa Locale, usado para formatar números sempre com ponto
+decimal.
+
+Linha 3: declara a classe pública Aluno.
+
+Linhas 5-6: atributos privados nome (String) e nota (double). Privados
+para respeitar o encapsulamento: só se acessa por métodos da classe.
+
+O código que começa na linha 8 e vai até a linha 11 é o construtor. Recebe
+nome e nota e guarda nos atributos (this.nome = nome diferencia o atributo
+do parâmetro de mesmo nome).
+
+Linhas 13-15: getNome, devolve o nome.
+
+Linhas 17-19: getNota, devolve a nota. O Insertion Sort usa esse método
+para comparar os alunos.
+
+Linhas 21-24: toString (@Override sobrescreve o método de Object). Usa
+String.format com Locale.US, que garante "7.5" em vez de "7,5". O formato
+"%-10s %5.1f" significa: nome alinhado à esquerda em 10 posições, espaço,
+nota com 1 casa decimal em 5 posições. Assim as colunas ficam alinhadas.
+
+Linha 25: fecha a classe.
+
+POSSÍVEIS PERGUNTAS NA ARGUIÇÃO
+
+1) Por que os atributos são private?
+   Encapsulamento: protege os dados e obriga o acesso por getters.
+
+2) Para que serve o toString?
+   Define como o objeto vira texto; o println("  " + a) chama toString
+   automaticamente.
+
+3) Por que Locale.US?
+   Em computador configurado em português o formato usaria vírgula (7,5).
+   Com Locale.US a saída é sempre 7.5, igual em qualquer máquina.
+
+4) O que significa "%-10s %5.1f"?
+   %-10s: texto alinhado à esquerda com 10 caracteres; %5.1f: número real
+   com 1 casa decimal, ocupando 5 caracteres.
+
+5) O que é this?
+   Referência ao próprio objeto; no construtor distingue o atributo do
+   parâmetro.

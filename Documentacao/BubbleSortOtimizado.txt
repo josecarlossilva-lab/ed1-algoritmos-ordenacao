@@ -1,0 +1,78 @@
+DOCUMENTAÇÃO — exercicio1/BubbleSortOtimizado.java (57 linhas)
+
+Objetivo: receber um vetor de inteiros desordenado e exibi-lo ordenado,
+usando Bubble Sort otimizado (para antes se o vetor já estiver ordenado).
+
+Linhas 1-3: importam as classes usadas. Arrays (para imprimir o vetor com
+Arrays.toString), NoSuchElementException (erro lançado pelo Scanner quando
+não há linha para ler) e Scanner (leitura do teclado).
+
+Linha 5: declara a classe pública BubbleSortOtimizado (o nome do arquivo
+precisa ser igual ao da classe).
+
+Linha 7: comentário explicando a ideia da otimização.
+
+O código que começa na linha 8 e vai até a linha 28 é o método bubbleSort.
+  Linha 9: guarda o tamanho do vetor em n.
+  Linha 10: laço externo; cada volta é uma "passagem". Vai até n-2, pois
+  com n-1 passagens o vetor já fica ordenado.
+  Linha 11: a cada passagem a variável booleana trocou começa em false.
+  Linhas 12-19: laço interno; compara pares vizinhos v[j] e v[j+1]. O limite
+  n-1-i existe porque, a cada passagem, o maior elemento já foi para o final
+  e não precisa ser comparado de novo.
+  Linhas 13-18: se o par está fora de ordem (v[j] > v[j+1]), troca os dois
+  usando a variável auxiliar aux (linhas 14-16) e marca trocou = true
+  (linha 17).
+  Linhas 20-21: imprime o vetor ao fim da passagem ("Passagem X: [...]").
+  Linhas 22-26: se trocou continuou false, nenhuma troca aconteceu, logo o
+  vetor já está ordenado. Imprime a mensagem (linhas 23-24) e o break da
+  linha 25 sai do laço externo. Essa é a otimização.
+
+O código que começa na linha 30 e vai até a linha 46 é o método lerVetor.
+  Linha 32: try, pois nextLine() lança NoSuchElementException se não houver
+  entrada (por exemplo, entrada vazia redirecionada).
+  Linha 33: lê a linha inteira e tira espaços das pontas com trim().
+  Linha 34: se a linha não está vazia...
+  Linha 35: separa o texto em pedaços usando um ou mais espaços ("\\s+").
+  Linhas 36-39: cria o vetor e converte cada pedaço para int com
+  Integer.parseInt.
+  Linha 40: devolve o vetor digitado.
+  Linhas 42-44: se não houve entrada, não faz nada (cai para o exemplo).
+  Linha 45: caso a linha seja vazia ou não exista entrada, devolve o vetor
+  de exemplo {5, 1, 4, 2, 8}.
+
+O código que começa na linha 48 e vai até a linha 56 é o main.
+  Linha 49: cria o Scanner para ler do teclado.
+  Linhas 50-51: mostra a instrução ao usuário.
+  Linha 52: chama lerVetor para obter o vetor.
+  Linha 53: imprime o vetor original.
+  Linha 54: chama bubbleSort (ordena o próprio vetor, pois vetores em Java
+  são passados por referência).
+  Linha 55: imprime o vetor ordenado.
+
+Linha 57: fecha a classe.
+
+Exemplo (entrada vazia): passagens [1,4,2,5,8], [1,2,4,5,8], [1,2,4,5,8];
+na terceira passagem não há troca e o programa encerra.
+
+POSSÍVEIS PERGUNTAS NA ARGUIÇÃO
+
+1) O que a variável trocou faz?
+   Indica se houve alguma troca na passagem. Se não houve, o vetor já está
+   ordenado e o break encerra o algoritmo mais cedo.
+
+2) Por que o laço interno vai até n-1-i?
+   Porque após i passagens, os i maiores elementos já estão nas posições
+   finais; comparar de novo seria trabalho desperdiçado.
+
+3) Qual a complexidade?
+   Pior caso e caso médio O(n^2). Melhor caso (vetor já ordenado) O(n),
+   graças à otimização: uma única passagem sem trocas.
+
+4) Por que o vetor é alterado dentro do método sem retorno (void)?
+   Em Java o vetor é passado por referência; o método modifica o mesmo vetor
+   do main.
+
+5) Para que serve a variável aux?
+   Guarda temporariamente um valor para que a troca não perca nenhum dos
+   dois elementos.

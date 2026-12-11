@@ -1,0 +1,85 @@
+DOCUMENTAÇÃO — exercicio2/SelectionSortContador.java (78 linhas)
+
+Objetivo: implementar o Selection Sort (ordem crescente) contando
+comparações e trocas, para demonstrar que as trocas são no máximo n-1,
+ou seja, O(n), mesmo o algoritmo sendo O(n^2) em comparações.
+
+Linhas 1-2: importam Arrays (imprimir vetor) e Random (gerar números
+aleatórios; com semente fixa o resultado é sempre o mesmo).
+
+Linha 4: declara a classe SelectionSortContador.
+
+Linhas 6-8: variáveis estáticas da classe. comparacoes e trocas são os
+contadores (long, pois chegam a dezenas de milhões). exibirPassagens
+liga/desliga a impressão de cada passagem (desligada na tabela, para não
+imprimir milhares de linhas).
+
+O código que começa na linha 11 e vai até a linha 32 é o método
+selectionSort.
+  Linha 12: guarda o tamanho n.
+  Linha 13: laço externo; i é a posição que vai receber o menor elemento
+  restante. Vai até n-2, pois o último elemento sobra no lugar certo.
+  Linha 14: assume que o menor está na própria posição i (indiceMenor).
+  Linhas 15-20: laço interno; procura o menor elemento de i+1 até o fim.
+  Linha 16: conta uma comparação a cada volta.
+  Linhas 17-19: se v[j] é menor que o menor atual, atualiza indiceMenor.
+  Linhas 21-26: depois de achar o menor, só troca se ele não já estava na
+  posição i (indiceMenor != i). Troca com aux (linhas 22-24) e conta uma
+  troca (linha 25). Por isso há no máximo uma troca por passagem.
+  Linhas 27-30: se exibirPassagens for true, imprime o vetor da passagem.
+
+Linhas 34-37: método zerarContadores; coloca os dois contadores em zero
+antes de cada nova ordenação.
+
+O código que começa na linha 40 e vai até a linha 57 é o método demonstrar.
+  Linha 41: tamanhos de teste: 10, 100, 1000 e 10000.
+  Linha 42: Random com semente 42 (resultados reproduzíveis).
+  Linhas 43-45: imprime o título e o cabeçalho da tabela com printf
+  (os números depois do % definem a largura das colunas).
+  Linha 46: para cada tamanho t...
+  Linha 47: cria o vetor de tamanho t.
+  Linhas 48-50: preenche. Se inverso for true, v = t, t-1, ..., 1 (pior
+  caso); senão, números aleatórios de 0 a 99999.
+  Linha 51: zera os contadores.
+  Linha 52: ordena.
+  Linhas 53-54: imprime uma linha da tabela: n, comparações, trocas e o
+  limite n-1.
+  Linha 56: linha em branco ao final da tabela.
+
+O código que começa na linha 59 e vai até a linha 77 é o main.
+  Linhas 60-61: vetor de exemplo {64, 25, 12, 22, 11} e seu tamanho.
+  Linha 62: imprime o original.
+  Linhas 63-64: zera contadores e ordena (mostrando as passagens).
+  Linha 65: imprime o ordenado.
+  Linha 66: imprime n.
+  Linha 67: calcula n(n-1)/2 com (long) para evitar estouro de int.
+  Linhas 68-71: imprime comparações (10, igual ao teórico) e trocas (3,
+  abaixo do limite 4).
+  Linha 74: desliga a exibição das passagens.
+  Linhas 75-76: gera as duas tabelas (aleatórios e ordem inversa).
+
+Resultado: as comparações são sempre n(n-1)/2 (45, 4950, 499500,
+49995000), independente da entrada; as trocas ficam sempre abaixo de n-1.
+Na ordem inversa são n/2 trocas (5, 50, 500, 5000).
+
+POSSÍVEIS PERGUNTAS NA ARGUIÇÃO
+
+1) Por que as comparações sempre são n(n-1)/2?
+   Porque o laço interno sempre percorre todo o restante do vetor, não
+   importa se já está ordenado: (n-1)+(n-2)+...+1 = n(n-1)/2.
+
+2) Por que as trocas são no máximo n-1?
+   Há no máximo uma troca por passagem do laço externo, e são n-1
+   passagens. Logo as trocas são O(n).
+
+3) Por que testar indiceMenor != i antes de trocar?
+   Evita uma troca inútil (o elemento consigo mesmo) e mantém a contagem
+   de trocas correta.
+
+4) Qual o pior caso para trocas? Foi o vetor em ordem inversa?
+   Na ordem inversa as trocas são n/2, pois cada troca já arruma dois
+   elementos. O limite n-1 é um teto; na prática nem é atingido nesse caso.
+
+5) Por que usar long nos contadores e no cálculo teórico?
+   Com n = 10000, n(n-1)/2 é cerca de 50 milhões; para n maiores o int
+   estouraria (limite ~2,1 bilhões).

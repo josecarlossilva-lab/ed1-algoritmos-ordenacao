@@ -1,0 +1,24 @@
+Vetor original: [64, 25, 12, 22, 11]
+Passagem 1: [11, 25, 12, 22, 64]
+Passagem 2: [11, 12, 25, 22, 64]
+Passagem 3: [11, 12, 22, 25, 64]
+Passagem 4: [11, 12, 22, 25, 64]
+Vetor ordenado: [11, 12, 22, 25, 64]
+Tamanho n = 5
+Comparacoes realizadas: 10 (teorico: n(n-1)/2 = 10)
+Trocas realizadas: 3 (limite maximo: n-1 = 4)
+
+Vetores aleatorios:
+       n    comparacoes     trocas   limite n-1
+      10             45          8            9
+     100           4950         99           99
+    1000         499500        990          999
+   10000       49995000       9995         9999
+
+Vetores em ordem inversa (pior caso):
+       n    comparacoes     trocas   limite n-1
+      10             45          5            9
+     100           4950         50           99
+    1000         499500        500          999
+   10000       49995000       5000         9999
+

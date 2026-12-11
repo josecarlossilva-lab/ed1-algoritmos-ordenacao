@@ -1,0 +1,18 @@
+Antes da ordenacao:
+  Ana          7.5
+  Bruno        9.0
+  Carla        6.0
+  Diego        9.5
+  Elisa        8.0
+
+i = 1 (chave: Bruno): Bruno, Ana, Carla, Diego, Elisa
+i = 2 (chave: Carla): Bruno, Ana, Carla, Diego, Elisa
+i = 3 (chave: Diego): Diego, Bruno, Ana, Carla, Elisa
+i = 4 (chave: Elisa): Diego, Bruno, Elisa, Ana, Carla
+
+Depois da ordenacao (nota decrescente):
+  Diego        9.5
+  Bruno        9.0
+  Elisa        8.0
+  Ana          7.5
+  Carla        6.0

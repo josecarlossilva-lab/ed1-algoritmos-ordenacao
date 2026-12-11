@@ -1,0 +1,66 @@
+DOCUMENTAÇÃO — exercicio3/InsertionSortAlunos.java (54 linhas)
+
+Objetivo: ordenar um vetor de objetos Aluno pela nota, da maior para a
+menor, com Insertion Sort, mostrando o vetor a cada passo (teste de mesa).
+
+Linha 1: declara a classe InsertionSortAlunos. Não precisa de import; usa a
+classe Aluno da mesma pasta.
+
+O código que começa na linha 4 e vai até a linha 18 é o método
+insertionSort.
+  Linha 5: laço externo começa em i = 1, pois o elemento da posição 0, sozinho,
+  já forma uma parte ordenada.
+  Linha 6: chave é o aluno que será inserido na parte ordenada (posições
+  0 a i-1).
+  Linha 7: j começa na última posição da parte ordenada.
+  Linhas 8-9: comentário sobre estabilidade (veja a pergunta 2).
+  Linhas 10-13: enquanto houver elemento à esquerda (j >= 0) e a nota dele
+  for MENOR que a da chave, desloca-o uma posição para a direita (linha 11)
+  e anda para a esquerda (linha 12). A comparação "menor" produz a ordem
+  decrescente.
+  Linha 14: coloca a chave na posição livre (j+1).
+  Linhas 15-16: imprime "i = X (chave: Nome): ..." com a ordem atual dos
+  nomes, para acompanhar o teste de mesa.
+
+O código que começa na linha 21 e vai até a linha 30 é o método nomes.
+  Linha 22: cria um StringBuilder (monta texto sem criar várias Strings).
+  Linhas 23-28: percorre o vetor; antes de todo nome, exceto o primeiro,
+  acrescenta ", " (linhas 24-26); acrescenta o nome (linha 27).
+  Linha 29: devolve o texto "Nome1, Nome2, ...".
+
+Linhas 32-36: método imprimir; para cada aluno escreve uma linha com dois
+espaços na frente, chamando o toString de Aluno.
+
+O código que começa na linha 38 e vai até a linha 53 é o main.
+  Linhas 39-45: cria a turma: Ana 7.5, Bruno 9.0, Carla 6.0, Diego 9.5,
+  Elisa 8.0.
+  Linhas 46-47: imprime "Antes da ordenacao:" e a lista.
+  Linha 49: ordena.
+  Linhas 51-52: imprime "Depois da ordenacao (nota decrescente):" e a
+  lista final.
+
+Teste de mesa (saída do programa):
+  i=1 chave Bruno: Bruno, Ana, Carla, Diego, Elisa
+  i=2 chave Carla: sem mudança (6.0 já está depois de 7.5)
+  i=3 chave Diego: Diego, Bruno, Ana, Carla, Elisa
+  i=4 chave Elisa: Diego, Bruno, Elisa, Ana, Carla
+
+POSSÍVEIS PERGUNTAS NA ARGUIÇÃO
+
+1) Como o algoritmo funciona?
+   Divide o vetor em parte ordenada (esquerda) e não ordenada. A cada passo
+   pega o primeiro da parte não ordenada (chave), desloca os maiores/menores
+   necessários e o encaixa no lugar certo.
+
+2) Por que usar < e não <= no while? (estabilidade)
+   Com <, alunos com nota igual não são deslocados um sobre o outro, então
+   mantêm a ordem original. Isso é um algoritmo estável.
+
+3) Como inverter para ordem crescente?
+   Trocar o sinal da comparação: alunos[j].getNota() > chave.getNota().
+
+4) Qual a complexidade?
+   Pior caso e caso médio O(n^2); melhor caso (já na ordem desejada) O(n).
+
+5) Por que o laço começa em i = 1?
+   O primeiro elemento sozinho já é uma sequência ordenada.
